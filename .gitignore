@@ -46,3 +46,7 @@ next-env.d.ts
 *.log
 files/
 resume_extracted.txt
+# Resume: keep the phone number and phone-bearing PDFs out of the public repo
+resume/private-phone.tex
+resume/*_application.pdf
+resume/*_draft.pdf

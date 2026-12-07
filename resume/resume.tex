@@ -1,0 +1,141 @@
+%-------------------------------------------------------------
+% Harsh Jain - Resume (LaTeX)
+% Compiles with pdflatex on Overleaf or MiKTeX/TeX Live.
+% Every number below traces to a repo, a results file or a certificate.
+%-------------------------------------------------------------
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,top=0.4in,bottom=0.35in,left=0.5in,right=0.5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1  % keeps the PDF text (dashes, ligatures) copyable and ATS-readable
+
+% The phone number lives in private-phone.tex (git-ignored, so it never reaches
+% the public repo), e.g.  \def\PhoneNumber{+91 ...}
+% Application PDF:  pdflatex resume.tex           (phone shown if that file exists)
+% Public PDF:       pdflatex -jobname=HARSH_JAIN_RESUME "\def\PublicResume{}\input{resume.tex}"
+\newif\ifshowphone
+\IfFileExists{private-phone.tex}{\input{private-phone.tex}\showphonetrue}{\showphonefalse}
+\ifdefined\PublicResume \showphonefalse \fi
+
+\definecolor{accent}{HTML}{1F3A5F}
+\definecolor{muted}{HTML}{555555}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.0}
+
+% Section headings: small caps, accent colour, thin rule underneath
+\titleformat{\section}
+  {\color{accent}\large\scshape\bfseries}{}{0em}{}[\vspace{-6pt}{\color{accent}\rule{\linewidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+
+\setlist[itemize]{leftmargin=1.1em,label={\color{accent}\textbullet},itemsep=1pt,parsep=0pt,topsep=1pt}
+
+% \project{Name}{tech stack}{links}{date}
+\newcommand{\project}[4]{%
+  \vspace{3pt}
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    \textbf{#1} \;{\color{muted}\small\textit{#2}} \sep {\small #3} & {\small #4} \\
+  \end{tabularx}\\[-2pt]
+}
+\newcommand{\lnk}[2]{\href{#1}{\color{accent}\underline{#2}}}
+\newcommand{\sep}{\;{\color{muted}$\cdot$}\;}
+
+\begin{document}
+\fontsize{9.7pt}{11.8pt}\selectfont
+
+%----------------------------- HEADER -----------------------------
+\begin{center}
+  {\Huge\bfseries\color{accent} Harsh Jain}\\[4pt]
+  {\small ML / AI Engineer \sep LLM post-training, agents and evaluation}\\[3pt]
+  {\small Pune, India \ifshowphone\sep \PhoneNumber\fi \sep
+    \href{mailto:harshjain0621@gmail.com}{harshjain0621@gmail.com}}\\[2pt]
+  {\small
+    \href{https://github.com/Harsh-4210}{github.com/Harsh-4210} \sep
+    \href{https://huggingface.co/Harsh-9209}{huggingface.co/Harsh-9209} \sep
+    \href{https://www.linkedin.com/in/harsh-jain0621/}{linkedin.com/in/harsh-jain0621}}
+\end{center}
+\vspace{-6pt}
+
+%----------------------------- EDUCATION -----------------------------
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+  \textbf{Savitribai Phule Pune University} -- B.E. Artificial Intelligence \& Data Science \sep GPA 8.75/10 & {\small Aug 2023 -- May 2027} \\
+\end{tabularx}
+
+%----------------------------- PROJECTS -----------------------------
+\section{Projects}
+
+\project{ConflictBench}{GRPO, LoRA, Unsloth, Qwen2.5-3B, OpenEnv}
+  {\lnk{https://github.com/Harsh-4210/Conflict_Bench}{GitHub} \sep
+   \lnk{https://huggingface.co/spaces/Harsh-9209/Conflict_Bench}{Demo} \sep
+   \lnk{https://huggingface.co/Harsh-9209/conflictbench-qwen2.5-3b-grpo-lora}{Adapter}}
+  {Apr 2026 -- Present}
+\begin{itemize}
+  \item Built a deterministic OpenEnv RL environment that trains LLMs to resolve contradictory business instructions, generating scenarios of 6--16 directives with 2--6 embedded conflicts across 10 domains.
+  \item Designed a 5-rubric reward with no LLM judge: final-state correctness, contradiction-freedom, conflict-pair F1, efficiency and JSON-schema validity.
+  \item Fine-tuned Qwen2.5-3B with GRPO and LoRA in Unsloth, and published the adapter with a live base-vs-tuned demo on Hugging Face Spaces.
+\end{itemize}
+
+\project{InsureClear}{Python, gpt-oss-120b (Groq), Gemini, FastAPI, React, SQLite}
+  {\lnk{https://github.com/Harsh-4210/Insureclear}{GitHub}}
+  {Sep 2026 -- Nov 2026}
+\begin{itemize}
+  \item Built a 5-agent LLM pipeline that turns a rejected Indian health-insurance claim into a reviewable appeal letter, served through a FastAPI job API on a checkpointed SQLite queue that survives restarts.
+  \item Added an in-loop judge agent that returns drafts scoring below 0.75 for revision; across 3 pilot runs, the first rewrite raised the mean judge score from 0.70 to 0.84 and improved 13 of 14 drafts.
+  \item Created a separate offline evaluation harness with deterministic checks and no LLM grader; on 10 synthetic denials it scored 10/10 correct verdicts with zero unsupported reference numbers.
+\end{itemize}
+
+\project{Drishya}{TypeScript, Node.js, React, Vite, Playwright}
+  {\lnk{https://github.com/drishya-dev/drishya}{GitHub} \sep
+   \lnk{https://www.npmjs.com/package/drishya}{npm} \sep
+   \lnk{https://drishya-dev.github.io/drishya/}{Site}}
+  {Sep 2026 -- Present}
+\begin{itemize}
+  \item Co-maintained an open-source local app (Apache-2.0, v0.1.1 on npm) that lets developers watch Claude Code, Codex and Antigravity sessions live and review their diffs, pull requests and Git graph.
+  \item Shipped 190+ commits that resolved release security-audit findings, fixed macOS release regressions and added session storage management and an evidence-backed file-activity map.
+  \item Kept the app local-only with no telemetry, backed by a 705-test security suite (network binding, file access, injected content, command execution, secret redaction) that CI runs on 3 OSes.
+\end{itemize}
+
+\vspace{2pt}
+\textbf{Additional work}
+\begin{itemize}
+  \item \textbf{DealFlow360} (top committer, team of 4) --- B2B quote-to-cash app with optimistic concurrency and idempotent payment writes. [Next.js, Prisma, PostgreSQL]
+  \item \textbf{TraceLink} (team of 3, MCCIA program) --- manufacturing lot traceability with recall blast radius and rollback-safe CSV import. [FastAPI, React, Docker]
+  \item \textbf{Arivon} (team project) --- adaptive learning that separates ``sure and wrong'' from ``unsure and wrong'' answers. [Next.js, FastAPI, MongoDB]
+\end{itemize}
+
+%----------------------------- EXPERIENCE -----------------------------
+\section{Experience}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+  \textbf{Machine Learning Intern}, Prodigy InfoTech -- completed 5 scoped scikit-learn and TensorFlow/Keras tasks (regression, clustering, SVM and CNN classification). & {\small Nov 2025 -- Jan 2026} \\
+\end{tabularx}
+
+%----------------------------- ACHIEVEMENTS & CERTIFICATIONS -----------------------------
+\section{Achievements \& Certifications}
+\begin{itemize}
+  \item Top 100 finalist team, Meta PyTorch OpenEnv Hackathon $\times$ Scaler, Bengaluru finale, Apr 2026 (ConflictBench)
+  \item 3rd place, Pragyantra hackathon, PES Modern College of Engineering, Apr 2026 (Arivon)
+  \item Machine Learning Specialization (3 courses), DeepLearning.AI \& Stanford University, Coursera, Sep 2025
+  \item Hugging Face LLM Course: Fundamentals of LLMs, Apr 2026
+\end{itemize}
+
+%----------------------------- SKILLS -----------------------------
+\section{Skills}
+{\small\hyphenpenalty=10000 % never split a tool name across lines
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+  \textbf{LLM Post-Training \& RL} & GRPO, LoRA / PEFT, TRL, Unsloth, reward design, OpenEnv \\
+  \textbf{Agents \& Evaluation}    & Multi-agent pipelines, LangGraph, RAG (FAISS), structured output, LLM-as-judge, eval harnesses \\
+  \textbf{ML Frameworks}           & PyTorch, Hugging Face Transformers, scikit-learn, TensorFlow / Keras \\
+  \textbf{Backend \& Infra}        & Python, TypeScript, FastAPI, Node.js, React, Next.js, PostgreSQL, SQLite, MongoDB, Docker, pytest, Playwright, GitHub Actions \\
+\end{tabularx}}
+
+\end{document}
