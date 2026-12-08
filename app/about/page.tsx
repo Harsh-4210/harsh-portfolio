@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { education, journey, profile, recognition, skills, toolkit } from "@/lib/content";
+import { certifications, education, journey, profile, recognition, skills, toolkit } from "@/lib/content";
 import { AnimatedText, Container, OffsetCard, Reveal } from "@/components/Section";
 import { AnimatedNumber, SkillsMap, Timeline } from "@/components/Visuals";
 
@@ -87,6 +87,13 @@ export default function About() {
               detail: `Recognition so far: ${recognition.map((r) => `${r.title}, ${r.event} (${r.for})`).join("; ")}.`,
             },
           ]}
+        />
+      </section>
+
+      <section className="mt-36 lg:mt-48">
+        <SectionTitle>Certifications</SectionTitle>
+        <Timeline
+          items={certifications.map((c) => ({ title: c.title, org: c.issuer, time: c.time, detail: "" }))}
         />
       </section>
     </Container>

@@ -41,7 +41,7 @@ export type Entry = {
 
 export const profile = {
   name: "Harsh Jain",
-  role: "Machine learning engineer",
+  role: "ML / AI engineer",
   location: "Pune, India",
   email: "harshjain0621@gmail.com",
   intro:
@@ -53,7 +53,7 @@ export const profile = {
   headline: "I train small models to make decisions you can verify.",
   bio: [
     "I'm a final-year AI & Data Science student at Savitribai Phule Pune University. Most of what I build sits where research meets shipping: an environment and reward function on one side, an API someone can actually call on the other.",
-    "Lately that has meant redesigning ConflictBench around deterministic evaluation, building evidence and human approval into InsureClear, and creating Drishya to watch coding agents and review their changes locally.",
+    "Lately that has meant redesigning ConflictBench around deterministic evaluation, building evidence and human approval into InsureClear, and co-maintaining Drishya, an open-source tool to watch coding agents and review their changes locally.",
     "I care about evaluation more than demos. Every number on this site comes from a public repo, a training log or a live demo, and each case study ends with what did not work.",
   ],
   stats: [
@@ -74,8 +74,8 @@ export const caseStudies: CaseStudy[] = [
     "slug": "drishya",
     "title": "Drishya",
     "tagline": "A local workspace to watch coding agents live, replay their sessions, and review the code they change.",
-    "year": "2026",
-    "role": "Creator",
+    "year": "Oct 2026 – Present",
+    "role": "Co-maintainer · team of two · 190+ commits",
     "kind": "Developer tools · Agent observability",
     "highlight": "Live activity, session replay, branch and PR review across Claude Code, Codex and Antigravity",
     "pipeline": [
@@ -103,7 +103,7 @@ export const caseStudies: CaseStudy[] = [
       "Let users answer questions and approvals and send follow-up prompts to Claude Code and Codex. Antigravity currently supports live view and replay.",
       "Run locally with no telemetry and redact secrets before storage. Separate capture, ingestion, projection, privacy and agent adapters into workspace packages."
     ],
-    "result": "A working local review workspace with live agent activity, session history, code review and a packaged CLI. The public website shows the product and its review workflow.",
+    "result": "Released v0.1.1 on npm under Apache-2.0. My 190+ commits resolved the release security-audit findings, fixed macOS release regressions, added session storage management and an evidence-backed file-activity map, and built the landing site. A 705-test security suite (network, file access, injected content, commands, secrets) runs in CI on Windows, Ubuntu and macOS.",
     "limitations": [
       "Antigravity does not support sending prompts; T3 Code and Hermes Agent are exploratory integrations.",
       "Session visibility depends on what each agent records. Missing reasoning is explicitly labelled."
@@ -119,6 +119,10 @@ export const caseStudies: CaseStudy[] = [
       {
         "label": "Website",
         "href": "https://drishya-dev.github.io/drishya/"
+      },
+      {
+        "label": "npm",
+        "href": "https://www.npmjs.com/package/drishya"
       }
     ]
   },
@@ -126,8 +130,8 @@ export const caseStudies: CaseStudy[] = [
     "slug": "conflictbench",
     "title": "ConflictBench",
     "tagline": "An RL environment and GRPO pipeline for resolving conflicting business instructions by authority.",
-    "year": "2026",
-    "role": "Solo · Top 100 finalist, Meta × PyTorch × Hugging Face OpenEnv Hackathon",
+    "year": "Apr 2026 – Present",
+    "role": "Solo · Top 100 finalist team, Meta PyTorch OpenEnv Hackathon × Scaler",
     "kind": "RL environment · Deterministic evaluation",
     "highlight": "Redesigned reward, six authority rules and a fixed 600-scenario held-out test set",
     "pipeline": [
@@ -154,7 +158,7 @@ export const caseStudies: CaseStudy[] = [
       "Commit a fixed, SHA-256-tracked test set of 600 scenarios across three difficulty levels. Record task, scorer, protocol and scenario-selection provenance so incompatible runs are not ranked together.",
       "Provide CPU rule-based and cheat baselines, an OpenEnv server, a Gradio demo and GRPO/LoRA training configurations for future model evaluation."
     ],
-    "result": "The redesigned task and verifier have CPU test coverage and measured rule-based and cheat baselines. No GPU training or model evaluation has been run on the new task; the historical hackathon adapter has not been re-scored.",
+    "result": "The redesigned task and verifier have CPU test coverage and measured rule-based and cheat baselines. A 0.5B smoke run and a 20-step Qwen2.5-3B GRPO trial have run on a laptop GPU; the held-out model evaluation is still pending, and the historical hackathon adapter has not been re-scored.",
     "limitations": [
       "Historical training reward scores do not establish performance on the redesigned task.",
       "Each episode is one prompt and one JSON answer; multi-turn, long-horizon evaluation is future work.",
@@ -183,7 +187,7 @@ export const caseStudies: CaseStudy[] = [
     "slug": "insureclear",
     "title": "InsureClear",
     "tagline": "Turn an Indian health-insurance denial and policy into an evidence-backed appeal draft for human review.",
-    "year": "2026",
+    "year": "Sep – Nov 2026",
     "role": "Solo",
     "kind": "Multi-agent LLM pipeline · Review workspace",
     "highlight": "Versioned evidence, named accounts and exports bound to the exact human-approved revision",
@@ -197,7 +201,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     "stack": [
       "Python",
-      "Groq",
+      "gpt-oss-120b (Groq)",
       "FastAPI",
       "React",
       "SQLite",
@@ -212,7 +216,7 @@ export const caseStudies: CaseStudy[] = [
       "Use named accounts, organization and ownership boundaries, HTTP-only sessions, Origin and CSRF checks, bounded uploads and private no-store responses.",
       "Run cases through a SQLite-backed queue with checkpoints, progress, bounded admission, cooperative cancellation, confined deletion and readiness checks. Groq is the documented provider; Gemini needs separate migration and qualification."
     ],
-    "result": "A local MVP with an end-to-end case workspace and human approval workflow. The repository records 278 passing backend tests (one platform-dependent skip), 16 frontend tests and a successful production build. Private pilot acceptance remains open.",
+    "result": "A local MVP with an end-to-end case workspace and human approval workflow. A separate offline evaluation with deterministic checks and no LLM grader scored 10/10 correct verdicts with zero unsupported reference numbers on 10 synthetic denials. Across 3 pilot runs, the in-loop judge's first rewrite raised its mean score from 0.70 to 0.84 and improved 13 of 14 drafts. The repository records 278 passing backend tests (one platform-dependent skip), 16 frontend tests and a successful production build. Private pilot acceptance remains open.",
     "limitations": [
       "The historical ten-case Groq baseline is a small synthetic cohort, not evidence of real appeal outcomes or final release qualification.",
       "Final pilot acceptance still needs two fresh passing runs on the release candidate, qualified review and environment, backup and capacity checks.",
@@ -238,7 +242,7 @@ export const caseStudies: CaseStudy[] = [
     title: "DealFlow360",
     tagline:
       "B2B quote-to-cash on one PostgreSQL database: catalog, quote, approval, customer portal, fulfilment and billing.",
-    year: "2026",
+    year: "Sep 2026",
     role: "Team of four · top committer; built the customer portal, payment recording, catalog search and the seed dataset",
     kind: "Full-stack system · team of four",
     highlight: "Optimistic concurrency, idempotent writes, CI against a real Postgres 16",
@@ -351,21 +355,27 @@ export const experience = [
 export const education = {
   school: "Savitribai Phule Pune University",
   degree: "B.E. Artificial Intelligence & Data Science",
-  period: "2022 – 2027",
+  period: "Aug 2023 – May 2027",
   grade: "GPA 8.75 / 10",
 };
 
 export const recognition = [
-  { title: "Top 100 finalist", event: "Meta × PyTorch × Hugging Face OpenEnv Hackathon", year: "2026", for: "ConflictBench" },
-  { title: "3rd place", event: "Pragyantra, PES Modern College of Engineering", year: "2026", for: "Arivon" },
+  { title: "Top 100 finalist team", event: "Meta PyTorch OpenEnv Hackathon × Scaler, Bengaluru finale", year: "Apr 2026", for: "ConflictBench" },
+  { title: "3rd place", event: "Pragyantra, PES Modern College of Engineering", year: "Apr 2026", for: "Arivon" },
+];
+
+// Each one matches a certificate file; shown on /about under Education.
+export const certifications = [
+  { title: "Machine Learning Specialization (3 courses)", issuer: "DeepLearning.AI & Stanford University, Coursera", time: "Sep 2025" },
+  { title: "LLM Course: Fundamentals of LLMs", issuer: "Hugging Face", time: "Apr 2026" },
 ];
 
 export const toolkit = [
   { area: "Modelling", items: "PyTorch, Hugging Face Transformers, TRL, PEFT / LoRA, Unsloth, scikit-learn" },
-  { area: "RL & evaluation", items: "GRPO, PPO (RLlib), OpenEnv, reward design, W&B" },
-  { area: "LLM applications", items: "Multi-agent pipelines, LangGraph, RAG (FAISS), structured output" },
-  { area: "Backend & data", items: "Python, FastAPI, TypeScript, Next.js, PostgreSQL, Prisma, SQLite, MongoDB" },
-  { area: "Shipping", items: "Docker, GitHub Actions, Hugging Face Spaces, Render" },
+  { area: "RL & evaluation", items: "GRPO, PPO (RLlib), OpenEnv, reward design, deterministic eval harnesses" },
+  { area: "LLM applications", items: "Multi-agent pipelines, LangGraph, RAG (FAISS), structured output, LLM-as-judge" },
+  { area: "Backend & data", items: "Python, TypeScript, FastAPI, Node.js, React, Next.js, PostgreSQL, Prisma, SQLite, MongoDB" },
+  { area: "Shipping", items: "Docker, GitHub Actions, pytest, Playwright, npm, Hugging Face Spaces, Render" },
 ];
 
 // Radial skills layout on /about: x/y are offsets from the centre in vw.
@@ -386,8 +396,16 @@ export const skills = [
 // Timeline on /about, newest first.
 export const journey = [
   {
-    title: "Top 100 finalist",
-    org: "Meta × PyTorch × Hugging Face OpenEnv Hackathon",
+    title: "Co-maintainer",
+    org: "Drishya (open source)",
+    href: "https://github.com/drishya-dev/drishya",
+    time: "Oct 2026 – Present",
+    detail:
+      "One of two maintainers of a local app for watching Claude Code, Codex and Antigravity sessions and reviewing their diffs. Released v0.1.1 on npm; 190+ commits on release security fixes, macOS fixes, storage management and the file-activity map.",
+  },
+  {
+    title: "Top 100 finalist team",
+    org: "Meta PyTorch OpenEnv Hackathon × Scaler",
     href: "https://huggingface.co/spaces/Harsh-9209/Conflict_Bench",
     time: "Apr 2026",
     detail:
@@ -405,7 +423,7 @@ export const journey = [
     title: "Industry program",
     org: "MCCIA Industrial Innovation Program",
     href: "https://github.com/ruxir-ig/mccia-tracelink",
-    time: "Apr – Jun 2026",
+    time: "May – Jun 2026",
     detail:
       "One of three engineers on TraceLink, a lot-traceability system for an auto-parts manufacturer: backward and forward tracing, recall blast radius, and CSV import with rollback.",
   },
