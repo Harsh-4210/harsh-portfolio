@@ -74,7 +74,7 @@
 %----------------------------- PROJECTS -----------------------------
 \section{Projects}
 
-\project{ConflictBench}{GRPO, LoRA, Unsloth, Qwen2.5-3B, OpenEnv}
+\project{ConflictBench}{SFT, GRPO, LoRA, Unsloth, Qwen2.5-3B, OpenEnv}
   {\lnk{https://github.com/Harsh-4210/Conflict_Bench}{GitHub} \sep
    \lnk{https://huggingface.co/spaces/Harsh-9209/Conflict_Bench}{Demo} \sep
    \lnk{https://huggingface.co/Harsh-9209/conflictbench-qwen2.5-3b-grpo-lora}{Adapter}}
@@ -82,7 +82,8 @@
 \begin{itemize}
   \item Built a deterministic OpenEnv RL environment that trains LLMs to resolve contradictory business instructions, generating scenarios of 6--16 directives with 2--6 embedded conflicts across 10 domains.
   \item Designed a 5-rubric reward with no LLM judge: final-state correctness, contradiction-freedom, conflict-pair F1, efficiency and JSON-schema validity.
-  \item Fine-tuned Qwen2.5-3B with GRPO and LoRA in Unsloth, and published the adapter with a live base-vs-tuned demo on Hugging Face Spaces.
+  \item Fine-tuned Qwen2.5-3B (4-bit LoRA, Unsloth) on step-by-step worked answers on a laptop RTX 4060: on a fixed 600-scenario held-out test set the score rose from 0.11 to 0.68, higher on 597 of 600 scenarios.
+  \item Published the earlier hackathon GRPO adapter with a live base-vs-tuned demo on Hugging Face Spaces.
 \end{itemize}
 
 \project{InsureClear}{Python, gpt-oss-120b (Groq), Gemini, FastAPI, React, SQLite}
@@ -132,7 +133,7 @@
 \section{Skills}
 {\small\hyphenpenalty=10000 % never split a tool name across lines
 \begin{tabularx}{\linewidth}{@{}l X@{}}
-  \textbf{LLM Post-Training \& RL} & GRPO, LoRA / PEFT, TRL, Unsloth, reward design, OpenEnv \\
+  \textbf{LLM Post-Training \& RL} & SFT, GRPO, LoRA / PEFT, TRL, Unsloth, reward design, OpenEnv \\
   \textbf{Agents \& Evaluation}    & Multi-agent pipelines, LangGraph, RAG (FAISS), structured output, LLM-as-judge, eval harnesses \\
   \textbf{ML Frameworks}           & PyTorch, Hugging Face Transformers, scikit-learn, TensorFlow / Keras \\
   \textbf{Backend \& Infra}        & Python, TypeScript, FastAPI, Node.js, React, Next.js, PostgreSQL, SQLite, MongoDB, Docker, pytest, Playwright, GitHub Actions \\
