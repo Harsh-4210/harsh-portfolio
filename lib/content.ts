@@ -133,7 +133,7 @@ export const caseStudies: CaseStudy[] = [
     "year": "Apr 2026 – Present",
     "role": "Solo · Top 100 finalist team, Meta PyTorch OpenEnv Hackathon × Scaler",
     "kind": "RL environment · Deterministic evaluation",
-    "highlight": "Redesigned reward, six authority rules and a fixed 600-scenario held-out test set",
+    "highlight": "Step-by-step SFT lifts Qwen2.5-3B from 0.11 to 0.68 on a fixed 600-scenario held-out test set",
     "pipeline": [
       "Business instructions",
       "JSON plan",
@@ -372,7 +372,7 @@ export const certifications = [
 
 export const toolkit = [
   { area: "Modelling", items: "PyTorch, Hugging Face Transformers, TRL, PEFT / LoRA, Unsloth, scikit-learn" },
-  { area: "RL & evaluation", items: "GRPO, PPO (RLlib), OpenEnv, reward design, deterministic eval harnesses" },
+  { area: "Post-training & evaluation", items: "SFT, GRPO, PPO (RLlib), OpenEnv, reward design, deterministic eval harnesses" },
   { area: "LLM applications", items: "Multi-agent pipelines, LangGraph, RAG (FAISS), structured output, LLM-as-judge" },
   { area: "Backend & data", items: "Python, TypeScript, FastAPI, Node.js, React, Next.js, PostgreSQL, Prisma, SQLite, MongoDB" },
   { area: "Shipping", items: "Docker, GitHub Actions, pytest, Playwright, npm, Hugging Face Spaces, Render" },
@@ -381,7 +381,7 @@ export const toolkit = [
 // Radial skills layout on /about: x/y are offsets from the centre in vw.
 export const skills = [
   { name: "PyTorch", x: -20, y: 2 },
-  { name: "TRL / GRPO", x: -5, y: -10 },
+  { name: "TRL: SFT / GRPO", x: -5, y: -10 },
   { name: "LoRA", x: 20, y: 6 },
   { name: "Transformers", x: 0, y: 12 },
   { name: "FastAPI", x: -20, y: -15 },
