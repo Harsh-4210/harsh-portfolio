@@ -35,7 +35,7 @@ export default function Home() {
           <p className="my-6 max-w-2xl text-base font-medium sm:text-lg">
             {profile.intro} {profile.focus}
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5">
             <a
               href={profile.links.resume}
               target="_blank"
@@ -43,6 +43,14 @@ export default function Home() {
               className="flex items-center gap-2 rounded-lg border-2 border-dark bg-dark px-6 py-2.5 text-lg font-semibold text-light transition-colors hover:bg-light hover:text-dark dark:border-light dark:bg-light dark:text-dark dark:hover:bg-dark dark:hover:text-light"
             >
               Résumé <ArrowUpRight className="h-5 w-5" />
+            </a>
+            <a
+              href={profile.links.coverLetter}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-lg border-2 border-dark px-6 py-2.5 text-lg font-semibold transition-colors hover:bg-dark hover:text-light dark:border-light dark:hover:bg-light dark:hover:text-dark"
+            >
+              Cover letter <ArrowUpRight className="h-5 w-5" />
             </a>
             <a href={`mailto:${profile.email}`} className="text-lg font-medium underline underline-offset-4">
               Contact

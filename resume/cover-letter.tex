@@ -1,0 +1,62 @@
+%-------------------------------------------------------------
+% Harsh Jain - Cover letter (LaTeX), same look as resume.tex.
+% Every claim below matches the resume and a public repo.
+% Application PDF:  pdflatex -jobname=HARSH_JAIN_COVER_LETTER_application cover-letter.tex
+% Public PDF:       pdflatex -jobname=HARSH_JAIN_COVER_LETTER "\def\PublicResume{}\input{cover-letter.tex}"
+% The phone number comes from private-phone.tex (git-ignored), as in resume.tex.
+%-------------------------------------------------------------
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,top=0.7in,bottom=0.7in,left=0.9in,right=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\newif\ifshowphone
+\IfFileExists{private-phone.tex}{\input{private-phone.tex}\showphonetrue}{\showphonefalse}
+\ifdefined\PublicResume \showphonefalse \fi
+
+\definecolor{accent}{HTML}{1F3A5F}
+\definecolor{muted}{HTML}{555555}
+\newcommand{\sep}{\;{\color{muted}$\cdot$}\;}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9pt}
+\linespread{1.08}
+
+\begin{document}
+
+%----------------------------- HEADER -----------------------------
+\begin{center}
+  {\Huge\bfseries\color{accent} Harsh Jain}\\[4pt]
+  {\small ML / AI Engineer \sep LLM post-training, agents and evaluation}\\[3pt]
+  {\small Pune, India \ifshowphone\sep \PhoneNumber\fi \sep
+    \href{mailto:harshjain0621@gmail.com}{harshjain0621@gmail.com}}\\[2pt]
+  {\small
+    \href{https://github.com/Harsh-4210}{github.com/Harsh-4210} \sep
+    \href{https://huggingface.co/Harsh-9209}{huggingface.co/Harsh-9209} \sep
+    \href{https://www.linkedin.com/in/harsh-jain0621/}{linkedin.com/in/harsh-jain0621}}
+\end{center}
+{\color{accent}\rule{\linewidth}{0.6pt}}
+
+Dear Hiring Manager,
+
+I am a final-year B.E. student in Artificial Intelligence and Data Science at Savitribai Phule Pune University, graduating in May 2027, and I am applying for ML / AI engineering internships and 2027 new-graduate roles. I work on LLM post-training, agent pipelines and evaluation, and I care most about results that someone else can check.
+
+\textbf{ConflictBench} is my clearest example. I built an OpenEnv reinforcement-learning environment that teaches language models to resolve contradictory business instructions, scored by a deterministic reward with no LLM judge. After auditing my own hackathon version, I redesigned the task and fixed a 600-scenario held-out test set. Fine-tuning Qwen2.5-3B on step-by-step worked answers (4-bit LoRA, on a laptop RTX 4060) raised its held-out score from 0.11 to 0.68, higher on 597 of the 600 scenarios. A simple rule still scores 0.73, and I report that next to the gain. The first version placed my team in the Top 100 of the Meta PyTorch OpenEnv Hackathon $\times$ Scaler.
+
+In \textbf{InsureClear}, a five-agent pipeline that drafts appeals for rejected Indian health-insurance claims, I kept two kinds of checking apart: an in-loop judge that sends weak drafts back for revision, and an offline evaluation with fixed checks and no LLM grader. On 10 synthetic cases it gave the correct verdict every time, with no invented reference numbers.
+
+I also co-maintain \textbf{Drishya}, an open-source tool (v0.1.1 on npm) that lets developers watch coding agents work and review the changes they make. I own its application implementation, tests and release tooling, and my 190+ commits include the release security-audit fixes and cross-platform release work.
+
+I would bring the same habits to your team: measure before claiming, keep evaluation honest, and ship code that others can run. My résumé, code and project write-ups are at \mbox{\href{https://harsh-portfolio-delta-nine.vercel.app}{\color{accent}harsh-portfolio-delta-nine.vercel.app}}. I would welcome the chance to talk.
+
+Sincerely,\\
+Harsh Jain
+
+\end{document}

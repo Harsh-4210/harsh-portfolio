@@ -66,6 +66,7 @@ export const profile = {
     huggingface: "https://huggingface.co/Harsh-9209",
     linkedin: "https://www.linkedin.com/in/harsh-jain0621/",
     resume: "/HARSH_JAIN_RESUME.pdf",
+    coverLetter: "/HARSH_JAIN_COVER_LETTER.pdf",
   },
 };
 
