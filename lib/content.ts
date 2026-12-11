@@ -75,7 +75,7 @@ export const caseStudies: CaseStudy[] = [
     "title": "Drishya",
     "tagline": "A local workspace to watch coding agents live, replay their sessions, and review the code they change.",
     "year": "Oct 2026 – Present",
-    "role": "Co-maintainer · team of two · 190+ commits",
+    "role": "Co-maintainer · owns application implementation, tests and release tooling · 190+ commits",
     "kind": "Developer tools · Agent observability",
     "highlight": "Live activity, session replay, branch and PR review across Claude Code, Codex and Antigravity",
     "pipeline": [
@@ -401,7 +401,7 @@ export const journey = [
     href: "https://github.com/drishya-dev/drishya",
     time: "Oct 2026 – Present",
     detail:
-      "One of two maintainers of a local app for watching Claude Code, Codex and Antigravity sessions and reviewing their diffs. Released v0.1.1 on npm; 190+ commits on release security fixes, macOS fixes, storage management and the file-activity map.",
+      "One of two maintainers of a local app for watching Claude Code, Codex and Antigravity sessions and reviewing their diffs; I own application implementation, tests and release tooling. Released v0.1.1 on npm; 190+ commits on release security fixes, macOS fixes, storage management and the file-activity map.",
   },
   {
     title: "Top 100 finalist team",
